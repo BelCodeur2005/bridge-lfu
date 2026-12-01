@@ -2,22 +2,25 @@
 
 Application web de suivi du parc informatique des clients d'un prestataire IT : licences logicielles, matériel, garanties et obsolescence. L'objectif est d'anticiper les échéances (licence qui expire, matériel en fin de vente ou bientôt obsolète) au lieu de les subir.
 
-> **Prototype.** Le tableau de bord et la gestion des clients sont terminés. Les pages équipements, licences, notifications et rapports sont à venir.
+> **Prototype.** Le tableau de bord et la consultation des clients sont développés. La création et la modification des clients, ainsi que les pages équipements, licences, notifications et rapports, sont à venir.
 
 ## Fonctionnalités
 
 ### Disponibles
 - **Tableau de bord** : nombre de clients, licences et équipements actifs, alertes critiques, éléments qui nécessitent une action
 - **Graphiques** : statut des licences et des équipements, répartition du matériel par type, évolution des expirations de licences (Recharts)
-- **Clients** : liste avec recherche, fiche détaillée, création et modification
+- **Clients** : liste avec recherche, fiche détaillée
 - **Authentification** Supabase : inscription, connexion, réinitialisation du mot de passe, attente de vérification du compte
-- **Rôles** : administrateur, technicien et client (un client ne voit que son propre parc)
+- **Rôles** : administrateur, technicien et client ; pour un client, l'interface filtre les données sur son propre parc
 
 ### Prévues
+- **Création et modification** des clients
 - Gestion des **licences** (éditeur, version, clé, date d'expiration, coût) et des **équipements** (numéro de série, garantie, fin de vente, obsolescence), avec pièces jointes
 - **Notifications** in-app et par e-mail, avec un délai d'alerte réglable par utilisateur
 - **Rapports** exportables en PDF : licences expirées, matériel obsolète, parc par client
 - Protection des routes côté serveur (`middleware.ts`, actuellement désactivé)
+
+Le filtrage par rôle est fait côté client. L'isolation des données dépend des règles RLS de Supabase, qui ne sont pas versionnées dans ce dépôt.
 
 ## Modèle de données
 
